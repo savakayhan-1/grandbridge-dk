@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrantBridge DK — Danish Grant Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1D9E75; --green-light: #E1F5EE; --green-dark: #085041;
+  --purple: #7F77DD; --purple-light: #EEEDFE; --purple-dark: #3C3489;
+  --amber: #BA7517; --amber-light: #FAEEDA;
+  --blue: #185FA5; --blue-light: #E6F1FB;
+  --coral: #D85A30; --coral-light: #FAECE7;
+  --bg: #F7F6F2; --bg2: #FFFFFF; --bg3: #F0EFE9;
+  --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.14);
+  --text: #1A1A1A; --text2: #5A5A5A; --text3: #9A9A9A;
+  --radius: 10px; --radius-lg: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
+
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;gap:32px}
+.logo{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
+.logo-mark{width:28px;height:28px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:16px;height:16px;fill:white}
+.nav-links{display:flex;gap:2px;flex:1}
+.nav-btn{padding:6px 14px;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:400;border:none;background:transparent;color:var(--text2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.nav-btn:hover{background:var(--bg3);color:var(--text)}
+.nav-btn.active{background:var(--bg3);color:var(--text);font-weight:500}
+.topbar-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.btn{padding:7px 16px;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--bg3)}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-green:hover{background:#178a65;border-color:#178a65}
+.btn-purple{background:var(--purple);color:#fff;border-color:var(--purple)}
+.btn-purple:hover{opacity:.9}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-xs{padding:3px 9px;font-size:11px}
+
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);padding:20px 14px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.sidebar-section{margin-bottom:24px}
+.sidebar-label{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding:0 8px}
+.sidebar-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .12s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif}
+.sidebar-item:hover,.sidebar-item.active{background:var(--bg3);color:var(--text)}
+.sidebar-item.active{font-weight:500}
+.sidebar-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sidebar-count{margin-left:auto;font-size:10px;color:var(--text3);background:var(--bg3);padding:1px 6px;border-radius:99px}
+.sidebar-item.active .sidebar-count{background:var(--bg2)}
+
+.main{flex:1;padding:28px 32px;max-width:900px}
+.page{display:none}
+.page.active{display:block}
+
+.hero-banner{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:3px solid var(--green)}
+.hero-title{font-family:'DM Serif Display',serif;font-size:28px;line-height:1.2;margin-bottom:8px}
+.hero-title em{font-style:italic;color:var(--green)}
+.hero-sub{font-size:14px;color:var(--text2);line-height:1.7;max-width:440px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hero-stat{background:var(--bg3);border-radius:10px;padding:14px 16px;text-align:center}
+.hero-stat-n{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text)}
+.hero-stat-l{font-size:11px;color:var(--text3);margin-top:2px}
+
+.intent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.intent-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 14px;cursor:pointer;transition:all .15s;text-align:center}
+.intent-card:hover{border-color:var(--green);transform:translateY(-1px);box-shadow:var(--shadow)}
+.intent-card.selected{border-color:var(--green);background:var(--green-light)}
+.intent-icon{font-size:24px;margin-bottom:8px}
+.intent-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
+.intent-sub{font-size:11px;color:var(--text3)}
+
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:13px;font-weight:500;color:var(--text)}
+.section-link{font-size:12px;color:var(--green);cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:border-color .12s,box-shadow .12s}
+.card:hover{border-color:var(--border2)}
+.card-clickable{cursor:pointer}
+.card-clickable:hover{box-shadow:var(--shadow)}
+
+.match-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .15s;margin-bottom:10px;position:relative;border-left:3px solid transparent}
+.match-card:hover{box-shadow:var(--shadow)}
+.match-card.green{border-left-color:var(--green)}
+.match-card.purple{border-left-color:var(--purple)}
+.match-card.amber{border-left-color:var(--amber)}
+.match-pct{position:absolute;top:14px;right:14px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px}
+.pct-green{background:var(--green-light);color:var(--green-dark)}
+.pct-purple{background:var(--purple-light);color:var(--purple-dark)}
+.pct-amber{background:var(--amber-light);color:var(--amber)}
+.match-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-right:70px}
+.match-name{font-size:14px;font-weight:500}
+.match-role{font-size:11px;color:var(--text2);margin-top:1px}
+.match-why{font-size:12px;color:var(--text2);line-height:1.6;background:var(--bg3);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.match-why strong{color:var(--text)}
+
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.av-36{width:36px;height:36px;font-size:13px}
+.av-40{width:40px;height:40px;font-size:14px}
+.av-48{width:48px;height:48px;font-size:16px}
+.av-56{width:56px;height:56px;font-size:18px}
+.av-30{width:30px;height:30px;font-size:11px}
+.av-24{width:24px;height:24px;font-size:9px}
+.av-teal{background:var(--green-light);color:var(--green-dark)}
+.av-blue{background:var(--blue-light);color:var(--blue)}
+.av-amber{background:var(--amber-light);color:var(--amber)}
+.av-purple{background:var(--purple-light);color:var(--purple-dark)}
+.av-coral{background:var(--coral-light);color:var(--coral)}
+.av-green{background:#EAF3DE;color:#3B6D11}
+.av-pink{background:#FBEAF0;color:#72243E}
+.av-online{border:2px solid var(--green);position:relative}
+.av-online::after{content:'';position:absolute;bottom:0;right:0;width:8px;height:8px;border-radius:50%;background:var(--green);border:2px solid var(--bg2)}
+
+.badge{display:inline-flex;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:500}
+.b-dk{background:#E1F5EE;color:#085041}
+.b-kbh{background:#E6F1FB;color:#185FA5}
+.b-priv{background:#FAEEDA;color:#854F0B}
+.b-nordic{background:#EEEDFE;color:#3C3489}
+.b-eu{background:#FAECE7;color:#993C1D}
+.b-venue{background:#E1F5EE;color:#085041}
+.b-part{background:#E6F1FB;color:#0C447C}
+.b-fund{background:#FAEEDA;color:#633806}
+.b-coord{background:#EEEDFE;color:#3C3489}
+.b-open{background:#EAF3DE;color:#27500A}
+.b-tag{background:var(--bg3);color:var(--text2)}
+.b-urgent{background:#FCEBEB;color:#791F1F}
+.dl-open{background:#EAF3DE;color:#27500A}
+.dl-soon{background:#FAEEDA;color:#633806}
+.dl-urgent{background:#FCEBEB;color:#A32D2D}
+.dl-cont{background:var(--bg3);color:var(--text2)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.fund-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all .15s;margin-bottom:8px}
+.fund-card:hover{border-color:var(--green);box-shadow:var(--shadow)}
+.fund-title{font-size:13px;font-weight:500;margin-bottom:3px}
+.fund-org{font-size:11px;color:var(--text2);margin-bottom:7px}
+.fund-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fund-footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fund-amt{font-size:11px;font-weight:500;margin-left:auto}
+.group-header{font-size:11px;font-weight:500;color:var(--text2);padding:10px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px;margin-top:16px;display:flex;justify-content:space-between}
+.group-header:first-child{margin-top:0}
+
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search-input{flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;transition:border-color .12s}
+.search-input:focus{outline:none;border-color:var(--green)}
+.filter-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.filter-btn{padding:4px 12px;border-radius:99px;font-size:11px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s}
+.filter-btn:hover,.filter-btn.active{background:var(--bg3);color:var(--text);border-color:var(--border2);font-weight:500}
+.seg{display:flex;gap:2px;background:var(--bg3);border-radius:8px;padding:3px}
+.seg-btn{padding:4px 12px;border-radius:6px;font-size:11px;border:none;background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s}
+.seg-btn.active{background:var(--bg2);color:var(--text);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+.person-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px;transition:all .12s}
+.person-card:hover{border-color:var(--border2)}
+.person-info{flex:1}
+.person-name{font-size:13px;font-weight:500}
+.person-role{font-size:11px;color:var(--text2);margin-top:1px}
+.person-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.progress-bar{height:3px;background:var(--bg3);border-radius:99px;margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;border-radius:99px}
+.pf-green{background:var(--green)}
+.pf-purple{background:var(--purple)}
+
+.room-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .15s}
+.room-card:hover{border-color:var(--border2);box-shadow:var(--shadow)}
+.room-card.joined{border-color:var(--green)}
+.room-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.room-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.room-name-text{font-size:13px;font-weight:500;flex:1}
+.room-count-text{font-size:11px;color:var(--text2)}
+.room-desc{font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+.room-footer{display:flex;align-items:center;justify-content:space-between}
+.av-stack{display:flex}
+.av-stack .av{margin-left:-6px;border:2px solid var(--bg2)}
+.av-stack .av:first-child{margin-left:0}
+
+.msg-layout{display:grid;grid-template-columns:220px 1fr;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg2);height:480px}
+.msg-sidebar{border-right:1px solid var(--border);display:flex;flex-direction:column}
+.msg-sidebar-header{padding:14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+.msg-search{width:100%;padding:8px 12px;border:none;border-bottom:1px solid var(--border);font-size:12px;font-family:'DM Sans',sans-serif;background:var(--bg3);color:var(--text)}
+.msg-search:focus{outline:none}
+.conv-list{flex:1;overflow-y:auto}
+.conv-item{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .12s}
+.conv-item:hover,.conv-item.active{background:var(--bg3)}
+.conv-item.active{border-left:2px solid var(--green)}
+.conv-info{flex:1;min-width:0}
+.conv-name{font-size:12px;font-weight:500}
+.conv-preview{font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.conv-time{font-size:10px;color:var(--text3);flex-shrink:0}
+.unread-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.msg-main{display:flex;flex-direction:column}
+.msg-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.msg-header-name{font-size:13px;font-weight:500}
+.msg-header-status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:4px}
+.msg-header-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+.msg-body{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.bubble-row{display:flex;gap:8px;align-items:flex-end}
+.bubble-row.me{flex-direction:row-reverse}
+.bubble{padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.6;max-width:260px}
+.bubble.them{background:var(--bg3);border-radius:12px 12px 12px 3px}
+.bubble.me{background:var(--green);color:#fff;border-radius:12px 12px 3px 12px}
+.bubble-time{font-size:10px;color:var(--text3);margin-top:3px;text-align:right}
+.msg-input-row{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.msg-input{flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg2)}
+.msg-input:focus{outline:none;border-color:var(--green)}
+
+.call-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.call-card:hover{border-color:var(--border2);box-shadow:var(--shadow)}
+.call-card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.call-meta{flex:1}
+.call-title{font-size:13px;font-weight:500;margin-bottom:2px}
+.call-sub{font-size:11px;color:var(--text2)}
+.call-body{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.call-body strong{color:var(--text)}
+.call-footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.call-time{font-size:10px;color:var(--text3);margin-left:auto}
+
+.room-chat-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:16px}
+.rc-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.rc-title{font-size:13px;font-weight:500;flex:1}
+.rc-count{font-size:11px;color:var(--text2)}
+.rc-body{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:200px;max-height:260px;overflow-y:auto}
+.rc-msg{display:flex;gap:8px;align-items:flex-start}
+.rc-bubble{background:var(--bg3);border-radius:8px 8px 8px 3px;padding:8px 11px;font-size:12px;max-width:380px}
+.rc-sender{font-size:10px;font-weight:500;margin-bottom:3px;color:var(--text)}
+.rc-text{color:var(--text2);line-height:1.5}
+.rc-input-row{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px}
+.rc-input{flex:1;padding:7px 11px;border-radius:8px;border:1px solid var(--border);font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text)}
+.rc-input:focus{outline:none;border-color:var(--green)}
+
+.coord-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:8px;transition:all .12s}
+.coord-card:hover{border-color:var(--border2)}
+.coord-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.coord-info{flex:1}
+.coord-actions{display:flex;flex-direction:column;gap:6px}
+
+.profile-hero{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--green);border-radius:var(--radius-lg);padding:24px;margin-bottom:16px}
+.ph-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.ph-name{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:3px}
+.ph-role{font-size:12px;color:var(--text2);margin-bottom:8px}
+.ph-actions{margin-left:auto;display:flex;gap:8px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--border);padding-top:16px}
+.stat-box{text-align:center}
+.stat-n{font-family:'DM Serif Display',serif;font-size:22px}
+.stat-l{font-size:10px;color:var(--text3);margin-top:2px}
+
+.toggle{width:38px;height:22px;background:var(--bg3);border-radius:99px;cursor:pointer;position:relative;transition:background .2s;border:1px solid var(--border);flex-shrink:0}
+.toggle.on{background:var(--green);border-color:var(--green)}
+.toggle::after{content:'';position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on::after{left:20px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:fadeIn .2s ease}
+
+.online-strip{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;overflow-x:auto}
+.online-label{font-size:11px;color:var(--text3);white-space:nowrap;flex-shrink:0}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.kpi-n{font-family:'DM Serif Display',serif;font-size:28px}
+.kpi-l{font-size:11px;color:var(--text3);margin-top:3px}
+
+.tl-item{position:relative;padding-bottom:16px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-18px;top:4px;width:10px;height:10px;border-radius:50%}
+.tl-item .tl-line{position:absolute;left:-14px;top:14px;width:1px;height:calc(100% - 4px);background:var(--border)}
+.tl-item:last-child .tl-line{display:none}
+.tl-done{background:var(--green)}
+.tl-active{background:var(--purple)}
+.tl-wait{background:var(--bg3);border:.5px solid var(--border2)}
+.tl-name{font-size:12px;font-weight:500}
+.tl-sub{font-size:11px;color:var(--text2);margin-top:2px}
+.tl-sub.active{color:var(--purple)}
+
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.task-item:last-child{border-bottom:none}
+.task-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;transition:all .12s}
+.task-check.done{background:var(--green);border-color:var(--green)}
+.task-body{flex:1}
+.task-title{font-size:12px}
+.task-dl{font-size:10px;color:var(--text3);margin-top:2px}
+.task-dl.urgent{color:#A32D2D}
+
+.feed-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.feed-item:last-child{border-bottom:none}
+.feed-text{font-size:12px;line-height:1.6;color:var(--text)}
+.feed-time{font-size:10px;color:var(--text3);margin-top:3px}
+.feed-action{color:var(--green);font-weight:500}
+
+.timeline{position:relative;padding-left:22px}
+
+@media(max-width:800px){
+  .sidebar{display:none}
+  .main{padding:16px}
+  .topbar{padding:0 16px;gap:12px}
+  .intent-grid{grid-template-columns:1fr 1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .hero-banner{grid-template-columns:1fr}
+  .msg-layout{grid-template-columns:1fr;height:auto}
+  .msg-sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" href="#" onclick="showPage('connect')">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16"><path d="M8 1.5a4 4 0 100 8 4 4 0 000-8zM8 11c-3.5 0-6 1.5-6 2.5v.5h12v-.5c0-1-2.5-2.5-6-2.5z"/></svg>
+    </div>
+    GrantBridge DK
+  </a>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('connect', this)">Connect</button>
+    <button class="nav-btn" onclick="showPage('funds', this)">Funds</button>
+    <button class="nav-btn" onclick="showPage('community', this)">Community</button>
+    <button class="nav-btn" onclick="showPage('coordinators', this)">Coordinators</button>
+    <button class="nav-btn" onclick="showPage('messages', this)">Messages</button>
+    <button class="nav-btn" onclick="showPage('profile', this)">My Profile</button>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-sm" onclick="showPage('messages')">✉ Messages</button>
+    <button class="btn btn-green btn-sm" onclick="showPage('connect')">+ Start a Project</button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Explore</div>
+      <button class="sidebar-item active" onclick="showPage('connect')"><span style="font-size:14px">⚡</span> Connect</button>
+      <button class="sidebar-item" onclick="showPage('funds')"><span style="font-size:14px">📋</span> Funds<span class="sidebar-count">43</span></button>
+      <button class="sidebar-item" onclick="showPage('community')"><span style="font-size:14px">👥</span> Community<span class="sidebar-count">320+</span></button>
+      <button class="sidebar-item" onclick="showPage('coordinators')"><span style="font-size:14px">🎯</span> Coordinators<span class="sidebar-count">18</span></button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Rooms</div>
+      <button class="sidebar-item" onclick="showPage('messages')"><span style="font-size:14px">💬</span> Messages<span class="sidebar-count" style="background:#E1F5EE;color:#085041">3</span></button>
+      <button class="sidebar-item" onclick="showRoom('nordic')"><div class="sidebar-dot" style="background:var(--green)"></div> Nordic Arts<span class="sidebar-count">12</span></button>
+      <button class="sidebar-item" onclick="showRoom('tech')"><div class="sidebar-dot" style="background:var(--purple)"></div> Technology<span class="sidebar-count">8</span></button>
+      <button class="sidebar-item" onclick="showRoom('kunstfond')"><div class="sidebar-dot" style="background:var(--blue)"></div> Statens Kunstfond<span class="sidebar-count">21</span></button>
+      <button class="sidebar-item" onclick="showRoom('kbh')"><div class="sidebar-dot" style="background:var(--coral)"></div> KBH Venue Network<span class="sidebar-count">9</span></button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <button class="sidebar-item" onclick="showPage('profile')"><span style="font-size:14px">👤</span> My Profile</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- CONNECT PAGE -->
+    <div class="page active" id="page-connect">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-title">What do you want to <em>create</em>?</div>
+          <div class="hero-sub">Choose your goal — the right people, venues and funds will be matched to you automatically. Denmark and the Nordic region's most comprehensive collaboration platform.</div>
+          <div style="display:flex;gap:8px;margin-top:16px">
+            <button class="btn btn-green" onclick="showPage('funds')">Explore 43 Funds</button>
+            <button class="btn" onclick="showPage('community')">Community</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-n">43</div><div class="hero-stat-l">Fund programmes</div></div>
+          <div class="hero-stat"><div class="hero-stat-n">47</div><div class="hero-stat-l">Active projects</div></div>
+          <div class="hero-stat"><div class="hero-stat-n">320+</div><div class="hero-stat-l">Registered members</div></div>
+          <div class="hero-stat"><div class="hero-stat-n">DKK 5B+</div><div class="hero-stat-l">Total fund pool</div></div>
+        </div>
+      </div>
+
+      <div class="intent-grid">
+        <div class="intent-card selected" onclick="selectIntent(this)">
+          <div class="intent-icon">🎨</div>
+          <div class="intent-title">Start a project</div>
+          <div class="intent-sub">I have an idea, looking for team & funding</div>
+        </div>
+        <div class="intent-card" onclick="selectIntent(this)">
+          <div class="intent-icon">👥</div>
+          <div class="intent-title">Join a team</div>
+          <div class="intent-sub">I want to take a role in existing projects</div>
+        </div>
+        <div class="intent-card" onclick="selectIntent(this)">
+          <div class="intent-icon">🏛️</div>
+          <div class="intent-title">Offer my venue</div>
+          <div class="intent-sub">My gallery / stage / studio is available</div>
+        </div>
+        <div class="intent-card" onclick="selectIntent(this)">
+          <div class="intent-icon">💼</div>
+          <div class="intent-title">Find a funding partner</div>
+          <div class="intent-sub">Looking for co-financing or sponsorship</div>
+        </div>
+      </div>
+
+      <div class="online-strip">
+        <span class="online-label">Now active:</span>
+        <div class="av av-36 av-teal av-online" title="Sofie Reinhardt">SR</div>
+        <div class="av av-36 av-pink av-online" title="Erik Sorensen">ES</div>
+        <div class="av av-36 av-purple av-online" title="Anna Kowalski">AK</div>
+        <div class="av av-36 av-green av-online" title="Peter Hansen">PH</div>
+        <div class="av av-36 av-coral av-online" title="Pernille Berg">PB</div>
+        <div class="av av-36 av-amber av-online" title="Lena Holm">LH</div>
+        <div style="font-size:11px;color:var(--text3);white-space:nowrap;margin-left:4px">+14 people</div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Matches for you</div>
+        <button class="section-link" onclick="showPage('community')">View all →</button>
+      </div>
+
+      <div class="match-card green" onclick="showPage('messages')">
+        <span class="match-pct pct-green">94% match</span>
+        <div class="match-top">
+          <div class="av av-36 av-teal av-online">SR</div>
+          <div><div class="match-name">Sofie Reinhardt</div><div class="match-role">Visual Artist — Copenhagen</div></div>
+        </div>
+        <div class="match-why"><strong>Why you match:</strong> Both targeting Nordic Culture Fund. Sofie's project has a technology expert gap that points to you.</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="badge b-part">Participant</span><span class="badge b-tag">Sound Art</span><span class="badge b-tag">Nordic</span>
+          <button class="btn btn-green btn-xs" style="margin-left:auto" onclick="event.stopPropagation();showPage('messages')">Connect →</button>
+        </div>
+      </div>
+
+      <div class="match-card purple">
+        <span class="match-pct pct-purple">87% match</span>
+        <div class="match-top">
+          <div class="av av-36 av-purple av-online">CC</div>
+          <div><div class="match-name">Copenhagen Contemporary</div><div class="match-role">Venue — Nordhavn, Copenhagen</div></div>
+        </div>
+        <div class="match-why"><strong>Why you match:</strong> Venue available May–October and especially open to technology-based projects. Ready to partner on Statens Kunstfond applications.</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="badge b-venue">Venue</span><span class="badge b-tag">Technology</span><span class="badge b-open">Open</span>
+          <button class="btn btn-green btn-xs" style="margin-left:auto">Apply →</button>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:24px">
+        <div class="section-title">Open calls</div>
+        <button class="section-link" onclick="showPage('calls')">View all →</button>
+      </div>
+
+      <div class="call-card" onclick="showPage('calls')">
+        <div class="call-card-top">
+          <div class="av av-30 av-pink">ES</div>
+          <div class="call-meta">
+            <div class="call-title">Technology Expert Needed — Aarhus Sound Installation</div>
+            <div class="call-sub">Erik Sorensen · Nordic Culture Fund — Opstart</div>
+          </div>
+          <span class="badge b-urgent">9 May</span>
+        </div>
+        <div class="call-body">Looking for an experienced <strong>technology expert</strong> in sound system design and installation. 3-month project, ~45,000 DKK.</div>
+        <div class="call-footer"><span class="badge b-tag">Technology</span><span class="badge b-tag">Aarhus</span><span class="call-time">2 hours ago</span></div>
+      </div>
+
+      <div class="call-card" onclick="showPage('calls')">
+        <div class="call-card-top">
+          <div class="av av-30 av-coral">PB</div>
+          <div class="call-meta">
+            <div class="call-title">EU Cultural Partner Needed for Creative Europe</div>
+            <div class="call-sub">Pernille Berg · Clinical Music Festival</div>
+          </div>
+          <span class="badge b-kbh">Creative Europe</span>
+        </div>
+        <div class="call-body">Looking for a cultural institution from <strong>Germany, Netherlands or France</strong>. Application deadline September 2025.</div>
+        <div class="call-footer"><span class="badge b-tag">Music</span><span class="badge b-tag">EU</span><span class="call-time">5 hours ago</span></div>
+      </div>
+
+      <div class="section-header" style="margin-top:24px">
+        <div class="section-title">Active rooms</div>
+        <button class="section-link" onclick="showPage('rooms')">All rooms →</button>
+      </div>
+      <div class="grid-2">
+        <div class="room-card joined" onclick="showRoom('nordic')">
+          <div class="room-head"><div class="room-dot" style="background:var(--green)"></div><div class="room-name-text">Nordic Arts & Culture</div><div class="room-count-text">12</div></div>
+          <div class="room-desc">Nordic Culture Fund applicants and those seeking Nordic collaboration</div>
+          <div class="room-footer">
+            <div class="av-stack"><div class="av av-24 av-teal">SR</div><div class="av av-24 av-purple">AK</div><div class="av av-24 av-blue">MB</div></div>
+            <span class="badge b-open">Joined</span>
+          </div>
+        </div>
+        <div class="room-card" onclick="showRoom('tech')">
+          <div class="room-head"><div class="room-dot" style="background:var(--purple)"></div><div class="room-name-text">Technology & Innovation</div><div class="room-count-text">8</div></div>
+          <div class="room-desc">Innovation Fund, Horizon Europe and technology-culture projects</div>
+          <div class="room-footer">
+            <div class="av-stack"><div class="av av-24 av-green">PH</div><div class="av av-24 av-blue">MK</div></div>
+            <button class="btn btn-xs">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUNDS PAGE -->
+    <div class="page" id="page-funds">
+      <div class="section-header">
+        <div class="section-title" style="font-size:16px">Fund Database — 43 programmes</div>
+        <div class="seg">
+          <button class="seg-btn active" onclick="sortFunds('name',this)">By name</button>
+          <button class="seg-btn" onclick="sortFunds('dl',this)">By deadline</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" type="text" placeholder="Search fund, institution or topic..." oninput="filterFunds(this.value)" id="fund-search">
+        <div class="seg">
+          <button class="seg-btn active" data-src="all" onclick="setSrc(this)">All</button>
+          <button class="seg-btn" data-src="dk" onclick="setSrc(this)">🇩🇰 DK</button>
+          <button class="seg-btn" data-src="kbh" onclick="setSrc(this)">🏙 KBH</button>
+          <button class="seg-btn" data-src="priv" onclick="setSrc(this)">🏛 Private</button>
+          <button class="seg-btn" data-src="nordic" onclick="setSrc(this)">🌐 Nordic</button>
+          <button class="seg-btn" data-src="eu" onclick="setSrc(this)">🇪🇺 EU</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:12px" id="fund-count">Showing 43 funds</div>
+      <div id="fund-list"></div>
+    </div>
+
+    <!-- COMMUNITY PAGE -->
+    <div class="page" id="page-community">
+      <div class="section-header">
+        <div class="section-title" style="font-size:16px">Community</div>
+        <button class="btn btn-green btn-sm">+ Join</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" type="text" placeholder="Search by name, skill, city...">
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Venues</button>
+        <button class="filter-btn">Participants</button>
+        <button class="filter-btn">Coordinators</button>
+        <button class="filter-btn">Funders</button>
+        <button class="filter-btn">Copenhagen</button>
+        <button class="filter-btn">Nordic</button>
+      </div>
+      <div id="people-list"></div>
+    </div>
+
+    <!-- COORDINATORS PAGE -->
+    <div class="page" id="page-coordinators">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--purple);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+          <div>
+            <div style="font-size:16px;font-weight:500;margin-bottom:6px">Project Coordinators</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.7;max-width:480px">Coordinators manage fund application processes, build teams, bring stakeholders together and track project timelines. Work with experienced coordinators to improve your chances with funds.</div>
+          </div>
+          <button class="btn btn-purple btn-sm">Become a Coordinator →</button>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="card"><div style="font-size:22px;margin-bottom:8px">📄</div><div style="font-size:13px;font-weight:500;margin-bottom:4px">Fund applications</div><div style="font-size:11px;color:var(--text2)">Prepares application documents, tracks deadlines, manages portal submissions</div></div>
+        <div class="card"><div style="font-size:22px;margin-bottom:8px">👥</div><div style="font-size:13px;font-weight:500;margin-bottom:4px">Team & stakeholders</div><div style="font-size:11px;color:var(--text2)">Ensures the right artist, venue and funder matches, organises meetings</div></div>
+        <div class="card"><div style="font-size:22px;margin-bottom:8px">📊</div><div style="font-size:13px;font-weight:500;margin-bottom:4px">Timeline & budget</div><div style="font-size:11px;color:var(--text2)">Creates project timelines, handles budget tracking, meets reporting obligations</div></div>
+      </div>
+      <div class="section-header"><div class="section-title">Active coordinators</div></div>
+      <div id="coord-list"></div>
+      <div class="section-header" style="margin-top:24px"><div class="section-title">Active coordination process</div></div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div>
+            <div style="font-size:13px;font-weight:500">Aarhus Sound Installation 2025</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:2px">Coordinator: Erik Sorensen · Nordic Culture Fund Opstart</div>
+          </div>
+          <span class="badge b-urgent">18 days left</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot tl-done"></div><div class="tl-line"></div><div class="tl-name">Project definition & team setup</div><div class="tl-sub">Completed · 2 April</div></div>
+          <div class="tl-item"><div class="tl-dot tl-done"></div><div class="tl-line"></div><div class="tl-name">Budget & partnership agreements</div><div class="tl-sub">Completed · 10 April</div></div>
+          <div class="tl-item"><div class="tl-dot tl-active"></div><div class="tl-line"></div><div class="tl-name">Application document preparation</div><div class="tl-sub active">In progress · Erik Sorensen coordinating</div></div>
+          <div class="tl-item"><div class="tl-dot tl-wait"></div><div class="tl-line"></div><div class="tl-name">Fund portal submission</div><div class="tl-sub">Pending · 9 May 2025</div></div>
+          <div class="tl-item"><div class="tl-dot tl-wait"></div><div class="tl-name">Decision & implementation</div><div class="tl-sub">Pending · June 2025</div></div>
+        </div>
+        <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:14px">
+          <div style="font-size:12px;font-weight:500;margin-bottom:10px">Open tasks</div>
+          <div class="task-item"><div class="task-check done">✓</div><div class="task-body"><div class="task-title">Contract signed with Sofie Reinhardt</div><div class="task-dl">Completed</div></div></div>
+          <div class="task-item"><div class="task-check done">✓</div><div class="task-body"><div class="task-title">Aarhus Municipality venue permit obtained</div><div class="task-dl">Completed</div></div></div>
+          <div class="task-item"><div class="task-check" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''"></div><div class="task-body"><div class="task-title">Application form to be completed in Danish</div><div class="task-dl urgent">Deadline: 5 May 2025</div></div></div>
+          <div class="task-item"><div class="task-check" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''"></div><div class="task-body"><div class="task-title">Budget draft to be converted to fund portal format</div><div class="task-dl urgent">Deadline: 6 May 2025</div></div></div>
+          <div class="task-item"><div class="task-check" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''"></div><div class="task-body"><div class="task-title">Confirmation letter from Nordic partner</div><div class="task-dl">Deadline: 7 May 2025</div></div></div>
+          <div class="task-item"><div class="task-check" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''"></div><div class="task-body"><div class="task-title">Submit via fund portal</div><div class="task-dl">Deadline: 9 May 2025</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGES PAGE -->
+    <div class="page" id="page-messages">
+      <div class="section-header"><div class="section-title" style="font-size:16px">Messages</div></div>
+      <div class="msg-layout">
+        <div class="msg-sidebar">
+          <div class="msg-sidebar-header">Conversations <span class="badge b-open">3</span></div>
+          <input class="msg-search" type="text" placeholder="Search conversations...">
+          <div class="conv-list" id="conv-list"></div>
+        </div>
+        <div class="msg-main">
+          <div class="msg-header" id="msg-header">
+            <div class="av av-36 av-pink" id="msg-av">ES</div>
+            <div>
+              <div class="msg-header-name" id="msg-name">Erik Sorensen</div>
+              <div class="msg-header-status">Online</div>
+            </div>
+            <div style="margin-left:auto"><button class="btn btn-sm">Suggest Project →</button></div>
+          </div>
+          <div class="msg-body" id="msg-body"></div>
+          <div class="msg-input-row">
+            <input class="msg-input" id="msg-in" type="text" placeholder="Write a message..." onkeydown="sendMsg(event)">
+            <button class="btn btn-green btn-sm" onclick="sendMsgBtn()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPEN CALLS PAGE -->
+    <div class="page" id="page-calls">
+      <div class="section-header">
+        <div class="section-title" style="font-size:16px">Open Calls</div>
+        <button class="btn btn-green btn-sm">+ Post a Call</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" type="text" placeholder="Search calls, funds or topics...">
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Looking for Participant</button>
+        <button class="filter-btn">Looking for Venue</button>
+        <button class="filter-btn">Looking for Funder</button>
+        <button class="filter-btn">Nordic</button>
+      </div>
+      <div id="calls-list"></div>
+    </div>
+
+    <!-- ROOMS PAGE -->
+    <div class="page" id="page-rooms">
+      <div class="section-header">
+        <div class="section-title" style="font-size:16px">Community Rooms</div>
+        <button class="btn btn-sm">+ Create Room</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:20px" id="rooms-grid"></div>
+      <div class="room-chat-panel" id="room-chat-panel">
+        <div class="rc-header">
+          <div class="room-dot" id="rc-dot" style="background:var(--green)"></div>
+          <div class="rc-title" id="rc-title">Nordic Arts & Culture</div>
+          <div class="rc-count" id="rc-count">12 people active</div>
+        </div>
+        <div class="rc-body" id="rc-body">
+          <div class="rc-msg"><div class="av av-30 av-teal">SR</div><div class="rc-bubble"><div class="rc-sender">Sofie Reinhardt</div><div class="rc-text">Preparing an application for Nordic Culture Fund Opstart — would anyone like to share tips about the portal?</div></div></div>
+          <div class="rc-msg"><div class="av av-30 av-purple">AK</div><div class="rc-bubble"><div class="rc-sender">Anna Kowalski</div><div class="rc-text">You need Danish MitID first to access the portal. Project description should be max 2 pages.</div></div></div>
+          <div class="rc-msg"><div class="av av-30 av-blue">MB</div><div class="rc-bubble"><div class="rc-sender">Maria Björk</div><div class="rc-text">Can I join as a Nordic partner from Stockholm?</div></div></div>
+          <div class="rc-msg"><div class="av av-30 av-teal">SR</div><div class="rc-bubble"><div class="rc-sender">Sofie Reinhardt</div><div class="rc-text">Perfect! Nordic Culture Fund already requires 2+ country partners. Shall we talk privately?</div></div></div>
+        </div>
+        <div class="rc-input-row">
+          <div class="av av-30 av-blue" style="flex-shrink:0">SZ</div>
+          <input class="rc-input" id="rc-in" type="text" placeholder="Write to Nordic Arts & Culture room..." onkeydown="rcSend(event)">
+          <button class="btn btn-green btn-sm" onclick="rcSendBtn()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div class="page" id="page-profile">
+      <div class="profile-hero">
+        <div class="ph-top">
+          <div class="av av-56 av-blue">SZ</div>
+          <div style="flex:1">
+            <div class="ph-name">Your Profile</div>
+            <div class="ph-role">Participant · Copenhagen</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+              <span class="badge b-part">Participant</span>
+              <span class="badge b-tag">Technology</span>
+              <span class="badge b-tag">Sound Art</span>
+              <span class="badge b-tag">Nordic</span>
+            </div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-sm">Edit</button>
+            <button class="btn btn-purple btn-sm">Become a Coordinator →</button>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Active projects</div></div>
+          <div class="stat-box"><div class="stat-n">7</div><div class="stat-l">Connections</div></div>
+          <div class="stat-box"><div class="stat-n">2</div><div class="stat-l">Fund applications</div></div>
+          <div class="stat-box"><div class="stat-n">1</div><div class="stat-l">Coordination</div></div>
+        </div>
+      </div>
+      <div class="section-header"><div class="section-title">Profile settings</div></div>
+      <div class="card">
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div><div style="font-size:13px;font-weight:500">Open to contact</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Other members can send you messages</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div><div style="font-size:13px;font-weight:500">Looking for project collaboration</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Show my profile in the active projects list</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
+            <div><div style="font-size:13px;font-weight:500">Fund deadline reminders</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Get notified about deadlines for funds I follow</div></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-header" style="margin-top:20px"><div class="section-title">Quick actions</div></div>
+      <div class="grid-2">
+        <div class="card card-clickable" onclick="showPage('funds')"><div style="font-size:13px;font-weight:500;margin-bottom:4px">Fund matching →</div><div style="font-size:11px;color:var(--text2)">Fund recommendations based on your profile</div></div>
+        <div class="card card-clickable" onclick="showPage('coordinators')"><div style="font-size:13px;font-weight:500;margin-bottom:4px">Find a coordinator →</div><div style="font-size:11px;color:var(--text2)">Expert matching for your project</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const FUNDS = [
+  {t:"Statens Kunstfond — Visual Arts & Exhibition",o:"Statens Kunstfond",s:"dk",c:"arts",d:"open",dl:"7 October 2025",a:"Open amount",desc:"Production of artworks, exhibition organisation and promotion of Danish visual arts domestically & internationally. Artists and venues can apply."},
+  {t:"Statens Kunstfond — Performing Arts (DK)",o:"Statens Kunstfond",s:"dk",c:"arts",d:"open",dl:"2 June 2025",a:"Project-based",desc:"Support for experimental and innovative performance projects for small theatres and independent performing artists."},
+  {t:"Statens Kunstfond — International Performing Arts",o:"Statens Kunstfond",s:"dk",c:"arts",d:"open",dl:"September 2025",a:"Max DKK 100K",desc:"Tours, guest performances, international residencies and co-productions. Large state theatres excluded."},
+  {t:"Statens Kunstfond — Music",o:"Statens Kunstfond",s:"dk",c:"arts",d:"cont",dl:"Rolling",a:"Variable",desc:"Live concerts, new music projects, tours and international music collaborations."},
+  {t:"Statens Kunstfond — Literature & Translation",o:"Statens Kunstfond",s:"dk",c:"arts",d:"cont",dl:"Rolling",a:"Variable",desc:"Production support for Danish writers and translators; translation grants for foreign publishers of Danish works."},
+  {t:"Statens Kunstfond — Crafts & Design",o:"Statens Kunstfond",s:"dk",c:"arts",d:"open",dl:"7 October 2025",a:"Project-based",desc:"Contemporary crafts and design: production, exhibition, promotion. Both domestic and international projects eligible."},
+  {t:"Statens Kunstfond — Film",o:"Statens Kunstfond / DFI",s:"dk",c:"film",d:"cont",dl:"Rolling",a:"Project-based",desc:"Support for documentary, short film and independent cinema projects. Danish producers and directors."},
+  {t:"Innovation Fund — Grand Solutions",o:"Innovationsfonden",s:"dk",c:"tech",d:"soon",dl:"August 2025 (Phase 2)",a:"DKK 5–40M",desc:"Large-scale R&D projects in green solutions, digitalisation, AI and quantum technology. Up to 75% funding."},
+  {t:"Innovation Fund — Innobooster (SME)",o:"Innovationsfonden",s:"dk",c:"tech",d:"cont",dl:"Rolling",a:"Variable",desc:"Innovation support for SME ideas with research-based commercial potential."},
+  {t:"Innovation Fund — Innomissions (Green)",o:"Innovationsfonden",s:"dk",c:"social",d:"soon",dl:"Autumn 2025",a:"DKK 311M pool",desc:"Mission-driven research partnerships in CO₂ capture, Power-to-X, sustainable agriculture and circular economy."},
+  {t:"Cultural Diplomacy Fund",o:"Ministry of Foreign Affairs",s:"dk",c:"arts",d:"cont",dl:"Rolling",a:"Max DKK 150K",desc:"International promotion of Danish art; applications through embassies. Professional artists only."},
+  {t:"KBH — Culture & Sport Disponible Midler",o:"City of Copenhagen",s:"kbh",c:"arts",d:"cont",dl:"2 rounds per year",a:"DKK 20K – 1M+",desc:"Small to large projects in arts, culture and sport, single or multi-year. Copenhagen activities only."},
+  {t:"KBH — Festival Grant",o:"City of Copenhagen",s:"kbh",c:"arts",d:"cont",dl:"Annual (apply previous year)",a:"Variable",desc:"Grants for culture and sports festivals in Copenhagen. Quality, originality and city connection criteria."},
+  {t:"KBH — Mega-Event Pool",o:"City of Copenhagen",s:"kbh",c:"arts",d:"cont",dl:"1 round per year",a:"DKK 500K – 5M",desc:"Separate grant pool for large-scale events that bring international visibility to Copenhagen."},
+  {t:"KBH — Performing Arts Package",o:"City of Copenhagen",s:"kbh",c:"arts",d:"cont",dl:"1 round per year",a:"Operational support",desc:"Contribution to operating costs for small and independent theatres in Copenhagen."},
+  {t:"KBH — Music Agreements",o:"City of Copenhagen",s:"kbh",c:"arts",d:"cont",dl:"1 round per year",a:"Operational support",desc:"Multi-year operational grants for live music venues in the city. Non-commercial venues only."},
+  {t:"Tuborgfondet — Entrepreneurship & Youth",o:"Tuborgfondet / Carlsbergfondet",s:"priv",c:"youth",d:"cont",dl:"Rolling — response in 1 week",a:"DKK 60–70M/year",desc:"For young people aged 16–30: entrepreneurship, green ideas, civic participation and music. Fast response guaranteed: 1 week."},
+  {t:"Carlsbergfondet — Basic Research",o:"Carlsbergfondet",s:"priv",c:"research",d:"cont",dl:"Open calls",a:"DKK 1B+/year",desc:"Basic research grants in natural sciences, humanities and social sciences. For Danish researchers."},
+  {t:"Ny Carlsbergfondet — Visual Art & Architecture",o:"Ny Carlsbergfondet",s:"priv",c:"arts",d:"cont",dl:"Rolling",a:"~DKK 100M/year",desc:"Sculpture, painting, architecture: art acquisitions, exhibitions and research scholarships."},
+  {t:"Novo Nordisk Fonden — Health & Sustainability",o:"Novo Nordisk Fonden",s:"priv",c:"research",d:"cont",dl:"Rolling calls",a:"Billions of DKK",desc:"Biomedical research, climate technology and health. Opened to Schengen countries in 2025."},
+  {t:"Villum Fonden — Technical Science & Environment",o:"Villum Fonden",s:"priv",c:"tech",d:"cont",dl:"Open calls",a:"DKK 1.82B/year",desc:"Technical and natural science research, environmental projects and science programmes for young people."},
+  {t:"VELUX Fonden — Senior Living & Eye Health",o:"VELUX Fonden",s:"priv",c:"research",d:"cont",dl:"Open calls",a:"Variable",desc:"Scientific, cultural and social projects in active senior living, ophthalmology and gerontology."},
+  {t:"Lundbeck Foundation — Neurology & Brain",o:"Lundbeckfondet",s:"priv",c:"research",d:"urgent",dl:"3 April 2025 & next rounds",a:"DKK 500M+/year",desc:"Biomedical research to make Denmark a neuroscience leader. DKK 7M for associate professors, 11M for professors; 4 years."},
+  {t:"Realdania — Built Environment & Urban Renewal",o:"Realdania",s:"priv",c:"arch",d:"cont",dl:"Rolling",a:"Variable",desc:"Projects that improve the quality of buildings, architecture and urban environment. Denmark-based projects prioritised."},
+  {t:"Augustinus Fonden — Culture & Arts",o:"Augustinus Fonden",s:"priv",c:"arts",d:"cont",dl:"Rolling (under DKK 200K)",a:"~DKK 600M/year",desc:"Individual and institutional support for visual arts, music, theatre and cultural institutions. Denmark's largest private cultural foundation."},
+  {t:"Bikubenfonden — Arts & Social Innovation",o:"Bikubenfonden",s:"priv",c:"arts",d:"cont",dl:"Open Calls variable",a:"~DKK 250M/year",desc:"Art projects (DKK 50K–2M) and cross-institutional cultural collaborations. Thematic open calls via BiOpen Call."},
+  {t:"Aage og Johanne Louis-Hansens Fond",o:"Louis-Hansen Fonden",s:"priv",c:"arts",d:"cont",dl:"Rolling",a:"~DKK 261M/year",desc:"Cultural, scientific and social projects that cannot survive market conditions. Digital art and new formats prioritised."},
+  {t:"Det Obelske Familiefond",o:"Det Obelske Familiefond",s:"priv",c:"arts",d:"cont",dl:"Rolling",a:"Variable",desc:"Support for Danish cultural, arts and social projects. Also participates in joint initiatives with Statens Kunstfond."},
+  {t:"Rockwool Fonden — Social Research",o:"Rockwool Fonden",s:"priv",c:"social",d:"cont",dl:"Rolling",a:"Variable",desc:"Independent research projects focused on societal issues: immigration, employment and inequality."},
+  {t:"15. Juni Fonden — Environment & Biodiversity",o:"15. Juni Fonden",s:"priv",c:"social",d:"cont",dl:"Rolling",a:"Variable",desc:"Climate, environment and biodiversity. Projects focused on green transition and sustainable society."},
+  {t:"Hempel Fonden — Marine & Environment",o:"Hempel Fonden",s:"priv",c:"social",d:"cont",dl:"Open calls",a:"Variable",desc:"Ocean health, marine research and environmental protection. For technical universities and research institutions."},
+  {t:"Nordic Culture Fund — Project Funding",o:"Nordisk Kulturfond",s:"nordic",c:"arts",d:"cont",dl:"Rolling",a:"Max DKK 500K",desc:"Cultural collaboration projects between Nordic countries. At least 50% co-financing and partners from 2+ countries required."},
+  {t:"Nordic Culture Fund — Opstart",o:"Nordisk Kulturfond",s:"nordic",c:"arts",d:"cont",dl:"Rolling",a:"Max DKK 25K",desc:"Initial development phase for new project ideas. No co-financing required. Fast-start support."},
+  {t:"Nordic Culture Point — Culture & Arts Programme",o:"Nordic Culture Point",s:"nordic",c:"arts",d:"urgent",dl:"Several rounds per year",a:"Max EUR 50K",desc:"Arts collaboration requiring partners from at least 3 countries (2 Nordic). Non-Nordic countries can apply."},
+  {t:"Nordisk Film & TV Fond — Production Support",o:"NFTVF",s:"nordic",c:"film",d:"cont",dl:"Rolling (before shooting)",a:"Variable (NOK)",desc:"Production financing for Nordic feature films, drama series and creative documentaries. Repayable support."},
+  {t:"Nordisk Film & TV Fond — Distribution & Industry",o:"NFTVF",s:"nordic",c:"film",d:"cont",dl:"6 weeks before premiere",a:"Variable",desc:"Nordic film distribution, dubbing and sector initiative support. Children's films prioritised."},
+  {t:"Nordic Culture Point — Demos (Youth & Civic)",o:"Nordic Culture Point",s:"nordic",c:"youth",d:"cont",dl:"Several rounds per year",a:"Variable",desc:"Youth civic participation and civil society empowerment. Nordic collaboration projects for ages 0–30."},
+  {t:"Nordplus — Education & Youth Exchange",o:"Nordic Council of Ministers",s:"nordic",c:"youth",d:"urgent",dl:"April 2025",a:"Max EUR 50K",desc:"Education and youth exchange programmes between Nordic countries. Institutions and civil society can apply."},
+  {t:"Nordic Council of Ministers — Cultural Cooperation",o:"Nordic Council of Ministers",s:"nordic",c:"arts",d:"cont",dl:"Open calls",a:"Variable",desc:"Nordic cultural policy, shared heritage and intercommunity dialogue projects."},
+  {t:"Arts Council Norway — International Cooperation",o:"Norsk Kulturråd",s:"nordic",c:"arts",d:"cont",dl:"Open calls",a:"Variable (NOK)",desc:"Access for DK projects collaborating with Norwegian artists and institutions. Nordic partner required."},
+  {t:"Creative Europe — Culture Sub-programme",o:"European Commission",s:"eu",c:"arts",d:"soon",dl:"Annual (June–September)",a:"EUR 200K – 2M",desc:"Collaboration between European cultural institutions. Danish organisations can be coordinator or partner."},
+  {t:"Horizon Europe — Research & Innovation",o:"European Commission",s:"eu",c:"tech",d:"cont",dl:"Varies by call",a:"Millions of EUR",desc:"EU's largest research programme. Danish institutions and companies can apply to all calls."},
+  {t:"EEA/Norway Grants — Culture & Society",o:"EEA Grants / Norway",s:"eu",c:"social",d:"soon",dl:"Varies by call",a:"Variable",desc:"EU programme funded by Norway, Iceland and Liechtenstein. Cultural heritage, arts and social inclusion focus."},
+  {t:"Creative Europe — MEDIA Sub-programme",o:"European Commission",s:"eu",c:"film",d:"soon",dl:"Annual (Jan–March)",a:"Variable",desc:"EU support for film, TV and audiovisual content production, distribution and promotion. Denmark is full member."},
+];
+
+const BADGE_CLASS = {dk:'b-dk',kbh:'b-kbh',priv:'b-priv',nordic:'b-nordic',eu:'b-eu'};
+const BADGE_LABEL = {dk:'🇩🇰 DK State',kbh:'🏙 KBH Municipality',priv:'🏛 Private',nordic:'🌐 Nordic',eu:'🇪🇺 EU'};
+const DL_CLASS = {urgent:'dl-urgent',soon:'dl-soon',open:'dl-open',cont:'dl-cont'};
+const GROUPS = [
+  {k:'dk',l:'🇩🇰 Danish State Funds'},
+  {k:'kbh',l:'🏙️ City of Copenhagen Funds'},
+  {k:'priv',l:'🏛️ Private Danish Foundations'},
+  {k:'nordic',l:'🌐 Nordic Region Funds'},
+  {k:'eu',l:'🇪🇺 EU & International Funds'},
+];
+
+const PEOPLE = [
+  {init:'AK',av:'av-purple',name:'Anna Kowalski',role:'Senior Coordinator — Copenhagen',role_type:'coord',tags:['Coordinator','Arts','Film','Nordic']},
+  {init:'SR',av:'av-teal',name:'Sofie Reinhardt',role:'Visual Artist — Copenhagen',role_type:'part',tags:['Participant','Sound Art','Nordic']},
+  {init:'ES',av:'av-pink',name:'Erik Sorensen',role:'Cultural Project Manager — Aarhus',role_type:'coord',tags:['Coordinator','Performing Arts','Statens Kunstfond']},
+  {init:'CC',av:'av-purple',name:'Copenhagen Contemporary',role:'Contemporary Art Museum — Nordhavn',role_type:'venue',tags:['Venue','Technology','Open']},
+  {init:'LH',av:'av-amber',name:'Lena Holm',role:'Cultural Entrepreneur — Malmö / Copenhagen',role_type:'fund',tags:['Funder','Entrepreneurship','Youth']},
+  {init:'PH',av:'av-green',name:'Peter Hansen',role:'Technology Coordinator — Copenhagen',role_type:'coord',tags:['Coordinator','Innovationsfonden','Horizon Europe']},
+  {init:'PB',av:'av-coral',name:'Pernille Berg',role:'Musician & Coordinator — Odense',role_type:'part',tags:['Participant','Music','Social']},
+  {init:'TN',av:'av-green',name:'Thomas Nielsen',role:'Film Director — Copenhagen',role_type:'part',tags:['Participant','Film','Documentary']},
+  {init:'MB',av:'av-blue',name:'Maria Björk',role:'Nordic Project Specialist — Stockholm/Copenhagen',role_type:'coord',tags:['Coordinator','Nordic Culture Fund','Creative Europe']},
+];
+
+const COORDS = [
+  {init:'AK',av:'av-purple',name:'Anna Kowalski',role:'Senior Coordinator — Copenhagen',tags:['Arts','Film','Nordic'],done:7,active:3,pct:82,avail:false},
+  {init:'ES',av:'av-pink',name:'Erik Sorensen',role:'Cultural Project Manager — Aarhus',tags:['Performing Arts','Statens Kunstfond','KBH'],done:12,active:2,pct:91,avail:false},
+  {init:'MB',av:'av-blue',name:'Maria Björk',role:'Nordic Project Specialist — Stockholm/Copenhagen',tags:['Nordic Culture Fund','Creative Europe'],done:5,active:1,pct:76,avail:true},
+  {init:'PH',av:'av-green',name:'Peter Hansen',role:'Technology & Innovation Coordinator — Copenhagen',tags:['Innovationsfonden','Horizon Europe','R&D'],done:9,active:1,pct:88,avail:false},
+  {init:'SL',av:'av-coral',name:'Sara Lindqvist',role:'Youth & Social Project Coordinator — Odense',tags:['Tuborgfondet','Nordplus','Youth'],done:4,active:0,pct:79,avail:true},
+];
+
+const CALLS = [
+  {poster_init:'ES',poster_av:'av-pink',title:'Technology Expert Needed — Aarhus Sound Installation',sub:'Erik Sorensen · Nordic Culture Fund — Opstart',body:'Looking for an experienced <strong>technology expert</strong> in sound system design and installation. 3-month project, ~DKK 45,000.',tags:['Technology','Aarhus','3 months'],dl:'9 May',dlc:'dl-urgent',time:'2 hours ago'},
+  {poster_init:'PB',poster_av:'av-coral',title:'EU Cultural Partner Needed for Creative Europe',sub:'Pernille Berg · Clinical Music Festival',body:'Looking for a cultural institution from <strong>Germany, Netherlands or France</strong>. Application deadline September 2025.',tags:['Music','EU Partnership','Social'],dl:'Creative Europe',dlc:'b-kbh',time:'5 hours ago'},
+  {poster_init:'TN',poster_av:'av-green',title:'Nordic Film Partner Needed — 3 Countries',sub:'Thomas Nielsen · Nordisk Film & TV Fond',body:'Documentary project with young people aged 18–28. Looking for a <strong>Norwegian, Icelandic or Swedish</strong> partner. Starting June.',tags:['Film','Youth','Nordic'],dl:'Nordic',dlc:'b-nordic',time:'1 day ago'},
+  {poster_init:'CC',poster_av:'av-purple',title:'Venue Partnership Offer — Copenhagen Contemporary',sub:'Copenhagen Contemporary · Nordhavn',body:'Exhibition space available May–October 2025. <strong>Technology-based, interactive or environmental art</strong> projects prioritised.',tags:['Technology','Copenhagen','Available'],dl:'Venue',dlc:'b-venue',time:'2 days ago'},
+  {poster_init:'MK',poster_av:'av-blue',title:'Curator Needed — Copenhagen Architecture Biennale',sub:'Mads Kristensen · Realdania + Augustinus Fonden',body:'Looking for an <strong>internationally experienced independent curator</strong> for the 2026 Copenhagen Architecture Biennale. Two major funds secured.',tags:['Architecture','International','2026'],dl:'2026',dlc:'b-tag',time:'3 days ago'},
+];
+
+const ROOMS = [
+  {id:'nordic',color:'var(--green)',name:'Nordic Arts & Culture',count:12,desc:'Nordic Culture Fund applicants and those seeking Nordic collaboration',avs:['av-teal SR','av-purple AK','av-blue MB'],joined:true},
+  {id:'tech',color:'var(--purple)',name:'Technology & Innovation',count:8,desc:'Innovation Fund, Horizon Europe and technology-culture projects',avs:['av-green PH','av-blue MK'],joined:false},
+  {id:'kunstfond',color:'var(--blue)',name:'Statens Kunstfond',count:21,desc:'Statens Kunstfond applicants, former recipients and advisors',avs:['av-teal SR','av-pink ES','av-coral PB'],joined:false},
+  {id:'youth',color:'var(--amber)',name:'Youth & Entrepreneurship',count:16,desc:'Tuborgfondet, Nordplus and young entrepreneurs',avs:['av-amber LH','av-coral SL'],joined:false},
+  {id:'kbh',color:'var(--coral)',name:'KBH Venue Network',count:9,desc:'All venue owners and festival organisers in Copenhagen',avs:['av-purple CC'],joined:false},
+  {id:'film',color:'#D4537E',name:'Film & Media',count:7,desc:'Nordisk Film & TV Fond and Creative Europe MEDIA applicants',avs:['av-green TN'],joined:false},
+];
+
+const CONVS = {
+  erik:{nm:'Erik Sorensen',av:'av-pink',init:'ES',msgs:[
+    {me:false,t:'Hi! I have prepared the application document list for the Aarhus project. Bandwidth and technical specifications are missing.',time:'09:15'},
+    {me:true,t:'Great, I will sort it today. The application deadline is 9 May, right?',time:'09:22'},
+    {me:false,t:'Yes, 9 May. Please upload documents to the portal by 7 May at the latest, and I will do the final check.',time:'09:25'},
+  ]},
+  sofie:{nm:'Sofie Reinhardt',av:'av-teal',init:'SR',msgs:[
+    {me:false,t:'Shall we have a meeting for the Nordic Culture Fund application? Are you free this week?',time:'Yesterday 14:30'},
+    {me:true,t:'Thursday at 15:00 works for me.',time:'Yesterday 15:10'},
+    {me:false,t:'Perfect, I will send an online meeting link.',time:'Yesterday 15:20'},
+  ]},
+  anna:{nm:'Anna Kowalski',av:'av-purple',init:'AK',msgs:[
+    {me:false,t:'I have a great project idea for Nordic Film & TV Fond. May I take on the coordination?',time:'2 days ago'},
+    {me:true,t:'Yes, I am listening!',time:'2 days ago'},
+  ]},
+  lena:{nm:'Lena Holm',av:'av-amber',init:'LH',msgs:[
+    {me:false,t:'Tuborgfondet approved! DKK 280,000. Now we will select the coordinator.',time:'Yesterday 09:15'},
+    {me:true,t:'Great news! I recommend Erik Sorensen — very experienced in performing arts.',time:'Yesterday 10:00'},
+  ]},
+};
+
+let curConv = 'erik';
+let curSrc = 'all';
+let curSort = 'name';
+let fundSearch = '';
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (el && el.classList) el.classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  if (id === 'funds') renderFunds();
+  if (id === 'community') renderPeople();
+  if (id === 'coordinators') renderCoords();
+  if (id === 'messages') renderMessages();
+  if (id === 'calls') renderCalls();
+  if (id === 'rooms') renderRooms();
+}
+
+function showRoom(id) {
+  showPage('rooms');
+  setTimeout(() => openRoom(id), 50);
+}
+
+function fundCard(f) {
+  return `<div class="fund-card">
+    <div class="fund-title">${f.t}</div>
+    <div class="fund-org">${f.o}</div>
+    <div class="fund-desc">${f.desc}</div>
+    <div class="fund-footer">
+      <span class="badge ${BADGE_CLASS[f.s]}">${BADGE_LABEL[f.s]}</span>
+      <span class="badge ${DL_CLASS[f.d]}">${f.dl}</span>
+      <span class="fund-amt">${f.a}</span>
+    </div>
+  </div>`;
+}
+
+function getFilteredFunds() {
+  return FUNDS.filter(f => {
+    if (curSrc !== 'all' && f.s !== curSrc) return false;
+    if (fundSearch) {
+      const q = fundSearch.toLowerCase();
+      if (!f.t.toLowerCase().includes(q) && !f.o.toLowerCase().includes(q) && !f.desc.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderFunds() {
+  const filtered = getFilteredFunds();
+  document.getElementById('fund-count').textContent = `Showing ${filtered.length} funds`;
+  const list = document.getElementById('fund-list');
+  const grouped = curSrc === 'all' && !fundSearch;
+  if (grouped) {
+    list.innerHTML = GROUPS.map(g => {
+      const gf = filtered.filter(f => f.s === g.k);
+      if (!gf.length) return '';
+      return `<div class="group-header">${g.l}<span style="font-size:10px;font-weight:400">${gf.length} programmes</span></div>${gf.map(fundCard).join('')}`;
+    }).join('');
+  } else {
+    list.innerHTML = filtered.length ? filtered.map(fundCard).join('') : '<div style="padding:24px;text-align:center;color:var(--text2)">No results found.</div>';
+  }
+}
+
+function filterFunds(v) { fundSearch = v; renderFunds(); }
+function sortFunds(k, el) {
+  curSort = k;
+  document.querySelectorAll('#page-funds .seg-btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderFunds();
+}
+function setSrc(el) {
+  curSrc = el.dataset.src;
+  document.querySelectorAll('#page-funds .seg-btn[data-src]').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderFunds();
+}
+
+function renderPeople() {
+  const roleClass = {coord:'b-coord',part:'b-part',venue:'b-venue',fund:'b-fund'};
+  const roleLabel = {coord:'Coordinator',part:'Participant',venue:'Venue',fund:'Funder'};
+  document.getElementById('people-list').innerHTML = PEOPLE.map(p => `
+    <div class="person-card">
+      <div class="av av-40 ${p.av}">${p.init}</div>
+      <div class="person-info">
+        <div class="person-name">${p.name}</div>
+        <div class="person-role">${p.role}</div>
+        <div class="person-tags">
+          <span class="badge ${roleClass[p.role_type]}">${roleLabel[p.role_type]}</span>
+          ${p.tags.slice(1).map(t => `<span class="badge b-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-green btn-xs" onclick="showPage('messages')">Message →</button>
+        <button class="btn btn-xs">Profile</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderCoords() {
+  document.getElementById('coord-list').innerHTML = COORDS.map(c => `
+    <div class="coord-card">
+      <div class="coord-top">
+        <div class="av av-40 ${c.av}">${c.init}</div>
+        <div class="coord-info">
+          <div style="font-size:13px;font-weight:500">${c.name}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:1px">${c.role}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+            <span class="badge b-coord">Coordinator</span>
+            ${c.tags.map(t => `<span class="badge b-tag">${t}</span>`).join('')}
+          </div>
+          <div style="margin-top:8px">
+            <div class="progress-bar"><div class="progress-fill ${c.avail ? 'pf-green' : 'pf-purple'}" style="width:${c.pct}%"></div></div>
+            <div style="font-size:10px;color:var(--text2);margin-top:3px">${c.done} completed · ${c.pct}% success rate · ${c.active} active projects</div>
+          </div>
+        </div>
+        <div class="coord-actions">
+          ${c.avail ? '<span class="badge b-open">Available</span>' : ''}
+          <button class="btn btn-purple btn-xs" onclick="showPage('messages')">Apply →</button>
+          <button class="btn btn-xs">Profile</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderMessages() {
+  const convEntries = Object.entries(CONVS);
+  document.getElementById('conv-list').innerHTML = convEntries.map(([id, c]) => `
+    <div class="conv-item ${id === curConv ? 'active' : ''}" onclick="switchConv('${id}', this)">
+      <div class="av av-30 ${c.av}">${c.init}</div>
+      <div class="conv-info">
+        <div class="conv-name">${c.nm}</div>
+        <div class="conv-preview">${c.msgs[c.msgs.length - 1].t.slice(0, 28)}...</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+        <div class="conv-time">${c.msgs[0].time}</div>
+        ${id === 'erik' || id === 'sofie' ? '<div class="unread-dot"></div>' : ''}
+      </div>
+    </div>`).join('');
+  loadConv(curConv);
+}
+
+function switchConv(id, el) {
+  curConv = id;
+  document.querySelectorAll('.conv-item').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  loadConv(id);
+}
+
+function loadConv(id) {
+  const c = CONVS[id];
+  if (!c) return;
+  const av = document.getElementById('msg-av');
+  if (av) { av.className = 'av av-36 ' + c.av; av.textContent = c.init; }
+  const nm = document.getElementById('msg-name');
+  if (nm) nm.textContent = c.nm;
+  const body = document.getElementById('msg-body');
+  if (body) body.innerHTML = c.msgs.map(m => `
+    <div class="bubble-row ${m.me ? 'me' : ''}">
+      <div class="av av-30 ${m.me ? 'av-blue' : c.av}">${m.me ? 'SZ' : c.init}</div>
+      <div>
+        <div class="bubble ${m.me ? 'me' : 'them'}">${m.t}</div>
+        <div class="bubble-time">${m.time}</div>
+      </div>
+    </div>`).join('');
+}
+
+function sendMsg(e) { if (e.key === 'Enter') { e.preventDefault(); sendMsgBtn(); } }
+function sendMsgBtn() {
+  const inp = document.getElementById('msg-in');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const c = CONVS[curConv];
+  c.msgs.push({ me: true, t: txt, time: 'Just now' });
+  const body = document.getElementById('msg-body');
+  const d = document.createElement('div');
+  d.className = 'bubble-row me';
+  d.innerHTML = `<div class="av av-30 av-blue">SZ</div><div><div class="bubble me">${txt}</div><div class="bubble-time">Just now</div></div>`;
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+  inp.value = '';
+}
+
+function renderCalls() {
+  document.getElementById('calls-list').innerHTML = CALLS.map(c => `
+    <div class="call-card">
+      <div class="call-card-top">
+        <div class="av av-30 ${c.poster_av}">${c.poster_init}</div>
+        <div class="call-meta">
+          <div class="call-title">${c.title}</div>
+          <div class="call-sub">${c.sub}</div>
+        </div>
+        <span class="badge ${c.dlc}">${c.dl}</span>
+      </div>
+      <div class="call-body">${c.body}</div>
+      <div class="call-footer">
+        ${c.tags.map(t => `<span class="badge b-tag">${t}</span>`).join('')}
+        <span class="call-time">${c.time}</span>
+        <button class="btn btn-green btn-xs" style="margin-left:auto">Apply →</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderRooms() {
+  document.getElementById('rooms-grid').innerHTML = ROOMS.map(r => `
+    <div class="room-card ${r.joined ? 'joined' : ''}" onclick="openRoom('${r.id}')">
+      <div class="room-head">
+        <div class="room-dot" style="background:${r.color}"></div>
+        <div class="room-name-text">${r.name}</div>
+        <div class="room-count-text">${r.count}</div>
+      </div>
+      <div class="room-desc">${r.desc}</div>
+      <div class="room-footer">
+        <div class="av-stack">
+          ${r.avs.map(a => { const [cls,i] = a.split(' '); return `<div class="av av-24 ${cls}">${i}</div>`; }).join('')}
+        </div>
+        ${r.joined ? '<span class="badge b-open">Joined</span>' : `<button class="btn btn-xs">Join</button>`}
+      </div>
+    </div>`).join('');
+}
+
+const roomChats = {
+  nordic: [
+    {av:'av-teal',init:'SR',sender:'Sofie Reinhardt',text:'Preparing an application for Nordic Culture Fund Opstart — would anyone like to share tips about the portal?'},
+    {av:'av-purple',init:'AK',sender:'Anna Kowalski',text:'You need Danish MitID first to access the portal. Project description should be max 2 pages.'},
+    {av:'av-blue',init:'MB',sender:'Maria Björk',text:'Can I join as a Nordic partner from Stockholm?'},
+    {av:'av-teal',init:'SR',sender:'Sofie Reinhardt',text:'Perfect! Nordic Culture Fund already requires 2+ country partners. Shall we talk privately?'},
+  ],
+  tech: [
+    {av:'av-green',init:'PH',sender:'Peter Hansen',text:'The new version of Innobooster opened in March. Who is planning to apply?'},
+    {av:'av-blue',init:'MK',sender:'Mads Kristensen',text:'Our R&D project is a perfect fit. Can we apply together?'},
+  ],
+  kunstfond: [
+    {av:'av-pink',init:'ES',sender:'Erik Sorensen',text:'I recommend opening a corporate MitID account for Statens Kunstfond portal access.'},
+    {av:'av-coral',init:'PB',sender:'Pernille Berg',text:'Have the committee evaluation criteria changed for the music project?'},
+  ],
+  youth: [
+    {av:'av-amber',init:'LH',sender:'Lena Holm',text:'Tuborgfondet response time really is 1 week — they are so fast!'},
+  ],
+  kbh: [
+    {av:'av-purple',init:'CC',sender:'Copenhagen Contemporary',text:'We have 300m² of exhibition space free May–October. Who is interested?'},
+  ],
+  film: [
+    {av:'av-green',init:'TN',sender:'Thomas Nielsen',text:'For Nordisk Film & TV Fond applications, you must submit before shooting begins.'},
+  ],
+};
+
+function openRoom(id) {
+  const r = ROOMS.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('rc-dot').style.background = r.color;
+  document.getElementById('rc-title').textContent = r.name;
+  document.getElementById('rc-count').textContent = r.count + ' people active';
+  document.getElementById('rc-in').placeholder = 'Write to ' + r.name + ' room...';
+  const msgs = roomChats[id] || [];
+  document.getElementById('rc-body').innerHTML = msgs.map(m => `
+    <div class="rc-msg">
+      <div class="av av-30 ${m.av}">${m.init}</div>
+      <div class="rc-bubble"><div class="rc-sender">${m.sender}</div><div class="rc-text">${m.text}</div></div>
+    </div>`).join('');
+}
+
+function rcSend(e) { if (e.key === 'Enter') { e.preventDefault(); rcSendBtn(); } }
+function rcSendBtn() {
+  const inp = document.getElementById('rc-in');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const body = document.getElementById('rc-body');
+  const d = document.createElement('div');
+  d.className = 'rc-msg';
+  d.style.flexDirection = 'row-reverse';
+  d.innerHTML = `<div class="av av-30 av-blue">SZ</div><div class="rc-bubble" style="background:var(--green-light);border-radius:8px 8px 2px 8px"><div class="rc-sender" style="color:var(--green-dark)">You</div><div class="rc-text">${txt}</div></div>`;
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+  inp.value = '';
+}
+
+function selectIntent(el) {
+  document.querySelectorAll('.intent-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+renderFunds();
+renderPeople();
+renderCoords();
+renderCalls();
+renderRooms();
+setTimeout(() => openRoom('nordic'), 100);
+</script>
+</body>
+</html>
